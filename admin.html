@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Admin — Abdullah Al Mamun</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,'Hind Siliguri',sans-serif;background:#f4f5fb;color:#1c1c28}
+  header{background:#4F46E5;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0}
+  main{max-width:860px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid #e2e2ef;border-radius:12px;padding:16px;margin:0 0 16px}
+  .card h2{margin:0 0 6px;font-size:16px}
+  .card h3{margin:14px 0 6px;font-size:14px}
+  .hint{font-size:13px;color:#555;margin:4px 0 10px}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input[type=text],input[type=password],input[type=date],textarea,select{width:100%;padding:9px 10px;border:1px solid #c9c9dd;border-radius:8px;font:inherit;font-size:14px;background:#fff}
+  textarea{min-height:74px;resize:vertical}
+  textarea.tall{min-height:130px}
+  button{font:inherit;font-size:14px;border:none;border-radius:8px;padding:10px 16px;cursor:pointer;background:#4F46E5;color:#fff}
+  button.secondary{background:#e7e7f5;color:#26264a}
+  button.danger{background:#e11d48}
+  button.small{padding:6px 10px;font-size:13px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:140px}
+  .entry{border:1px solid #e2e2ef;border-radius:10px;padding:12px;margin:10px 0;background:#fafaff}
+  .entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .entry-head strong{font-size:14px}
+  #msg{display:none;border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:14px}
+  #msg.ok{display:block;background:#e6f7ec;border:1px solid #34a853}
+  #msg.err{display:block;background:#fdeef1;border:1px solid #e11d48}
+  img.photo-preview{max-width:180px;border-radius:12px;display:block;margin:8px 0}
+  .post-item{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #e2e2ef;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fafaff}
+  .post-item .t{font-weight:600;font-size:14px}
+  .post-item .d{font-size:12px;color:#666}
+  .hidden{display:none!important}
+  code{background:#eef;padding:1px 5px;border-radius:4px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Portfolio Admin</h1>
+  <button id="disconnectBtn" class="secondary hidden" type="button">Disconnect</button>
+</header>
+<main>
+  <div id="msg"></div>
+
+  <!-- Token screen -->
+  <section class="card" id="tokenCard">
+    <h2>Connect to GitHub</h2>
+    <p class="hint">Paste your GitHub fine-grained personal access token for the <code>portfolio</code> repo (Contents: Read and write). It is stored only in this browser on this device — never uploaded anywhere except GitHub's API.</p>
+    <label for="tokenInput">GitHub token</label>
+    <input type="password" id="tokenInput" placeholder="github_pat_…" autocomplete="off">
+    <p style="margin-top:12px"><button id="connectBtn" type="button">Connect</button></p>
+    <p class="hint" id="tokenStatus"></p>
+  </section>
+
+  <div id="editor" class="hidden">
+
+    <!-- Settings -->
+    <section class="card">
+      <h2>Site settings</h2>
+      <div class="row">
+        <div><label>Name (EN)</label><input type="text" id="set-name"></div>
+        <div><label>Name (BN)</label><input type="text" id="set-nameBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Tagline (EN) — small line above name</label><input type="text" id="set-taglineEn"></div>
+        <div><label>Tagline (BN)</label><input type="text" id="set-taglineBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Title (EN)</label><input type="text" id="set-titleEn"></div>
+        <div><label>Title (BN)</label><input type="text" id="set-titleBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Email</label><input type="text" id="set-email"></div>
+        <div><label>Phone (shown)</label><input type="text" id="set-phone"></div>
+        <div><label>Phone (tap-to-call, e.g. +880…)</label><input type="text" id="set-phoneHref"></div>
+      </div>
+      <div class="row">
+        <div><label>LinkedIn URL</label><input type="text" id="set-linkedin"></div>
+        <div><label>LinkedIn label</label><input type="text" id="set-linkedinLabel"></div>
+      </div>
+      <div class="row">
+        <div><label>Location (EN)</label><input type="text" id="set-locationEn"></div>
+        <div><label>Location (BN)</label><input type="text" id="set-locationBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Profile photo path</label><input type="text" id="set-photo"></div>
+        <div><label>CV file path</label><input type="text" id="set-cv"></div>
+      </div>
+      <h3>Hero intro</h3>
+      <label>Intro (EN)</label><textarea id="hero-introEn"></textarea>
+      <label>Intro (BN)</label><textarea id="hero-introBn"></textarea>
+      <h3>Contact &amp; footer texts</h3>
+      <div class="row">
+        <div><label>Contact heading (EN)</label><input type="text" id="ct-headingEn"></div>
+        <div><label>Contact heading (BN)</label><input type="text" id="ct-headingBn"></div>
+      </div>
+      <label>Contact text (EN)</label><textarea id="ct-textEn"></textarea>
+      <label>Contact text (BN)</label><textarea id="ct-textBn"></textarea>
+      <div class="row">
+        <div><label>Footer text (EN)</label><input type="text" id="ft-textEn"></div>
+        <div><label>Footer text (BN)</label><input type="text" id="ft-textBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Blog heading (EN)</label><input type="text" id="bl-headingEn"></div>
+        <div><label>Blog heading (BN)</label><input type="text" id="bl-headingBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Blog subtitle (EN)</label><input type="text" id="bl-subEn"></div>
+        <div><label>Blog subtitle (BN)</label><input type="text" id="bl-subBn"></div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="card">
+      <h2>Stats (top counters)</h2>
+      <div id="statsList"></div>
+    </section>
+
+    <!-- About -->
+    <section class="card">
+      <h2>About</h2>
+      <div class="row">
+        <div><label>Heading (EN)</label><input type="text" id="ab-headingEn"></div>
+        <div><label>Heading (BN)</label><input type="text" id="ab-headingBn"></div>
+      </div>
+      <h3>Paragraphs</h3>
+      <div id="aboutParas"></div>
+      <p><button class="secondary small" id="addParaBtn" type="button">+ Add paragraph</button></p>
+      <h3>Facts (right column)</h3>
+      <div id="aboutFacts"></div>
+      <p><button class="secondary small" id="addFactBtn" type="button">+ Add fact</button></p>
+    </section>
+
+    <!-- Experience -->
+    <section class="card">
+      <h2>Experience</h2>
+      <div id="expList"></div>
+      <p><button class="secondary small" id="addExpBtn" type="button">+ Add job</button></p>
+    </section>
+
+    <!-- Projects -->
+    <section class="card">
+      <h2>Projects</h2>
+      <div id="projList"></div>
+      <p><button class="secondary small" id="addProjBtn" type="button">+ Add project</button></p>
+    </section>
+
+    <!-- Skills -->
+    <section class="card">
+      <h2>Skills</h2>
+      <p class="hint">One skill per line, in the form <code>English | বাংলা</code>. If a skill is the same in both languages, just write it once with no <code>|</code>.</p>
+      <div id="skillList"></div>
+      <p><button class="secondary small" id="addSkillBtn" type="button">+ Add skills group</button></p>
+    </section>
+
+    <section class="card">
+      <h2>Save site content</h2>
+      <p class="hint">Saves everything above (settings, stats, about, experience, projects, skills) to <code>data/content.json</code>.</p>
+      <button id="saveContentBtn" type="button">Save changes</button>
+    </section>
+
+    <!-- Photo manager -->
+    <section class="card">
+      <h2>Profile photo</h2>
+      <p class="hint">Current profile photo:</p>
+      <img id="currentPhoto" class="photo-preview" alt="Current profile photo">
+      <p class="hint" id="currentPhotoPath"></p>
+      <label>Upload a new photo</label>
+      <input type="file" id="photoFile" accept="image/*">
+      <p style="margin-top:10px">
+        <button id="uploadPhotoBtn" type="button">Upload photo</button>
+      </p>
+      <p class="hint" id="uploadStatus"></p>
+      <div class="row">
+        <div><label>Uploaded photo path</label><input type="text" id="uploadedPath" readonly></div>
+      </div>
+      <p style="margin-top:10px">
+        <button class="secondary" id="copyPathBtn" type="button">Copy path (for a blog post)</button>
+        <button id="setPhotoBtn" type="button">Set as profile photo &amp; save</button>
+      </p>
+    </section>
+
+    <!-- Blog -->
+    <section class="card">
+      <h2>Blog posts</h2>
+      <div id="postList"></div>
+      <h3 id="postFormTitle">Add a new post</h3>
+      <input type="hidden" id="post-index" value="-1">
+      <div class="row">
+        <div><label>Title (EN)</label><input type="text" id="post-titleEn"></div>
+        <div><label>Title (BN, optional)</label><input type="text" id="post-titleBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Date</label><input type="date" id="post-date"></div>
+        <div><label>Image path (optional, e.g. images/uploads/pic.jpg)</label><input type="text" id="post-image"></div>
+      </div>
+      <label>Body — leave a blank line between paragraphs</label>
+      <textarea id="post-body" class="tall"></textarea>
+      <p style="margin-top:10px">
+        <button id="addPostBtn" type="button">Add / update post in list</button>
+        <button class="secondary" id="clearPostBtn" type="button">Clear form</button>
+      </p>
+      <p class="hint">Posts are kept newest first. After adding or editing, save:</p>
+      <button id="savePostsBtn" type="button">Save blog posts</button>
+    </section>
+
+  </div>
+</main>
+
+<script>
+'use strict';
+var REPO = 'almamunn2001-creator/portfolio';
+var API = 'https://api.github.com';
+var CONTENT_PATH = 'data/content.json';
+var POSTS_PATH = 'data/posts.json';
+var TOKEN_KEY = 'pf_admin_token';
+
+var content = null;   // parsed content.json
+var posts = [];       // parsed posts.json
+
+function $(id) { return document.getElementById(id); }
+function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
+
+function showMsg(text, ok) {
+  var m = $('msg');
+  m.textContent = text;
+  m.className = ok ? 'ok' : 'err';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// UTF-8 safe base64
+function b64Encode(str) {
+  var bytes = new TextEncoder().encode(str);
+  var bin = '';
+  bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+function b64Decode(b64) {
+  var bin = atob(String(b64).replace(/\s/g, ''));
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function b64EncodeBytes(uint8) {
+  var bin = '';
+  var chunk = 0x8000;
+  for (var i = 0; i < uint8.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, uint8.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+function gh(path, opts) {
+  opts = opts || {};
+  opts.headers = Object.assign({
+    'Authorization': 'Bearer ' + token(),
+    'Accept': 'application/vnd.github+json'
+  }, opts.headers || {});
+  return fetch(API + path, opts).then(function (r) {
+    return r.text().then(function (t) {
+      var data = null;
+      try { data = t ? JSON.parse(t) : null; } catch (e) {}
+      if (!r.ok) {
+        var err = new Error((data && data.message) || ('GitHub error ' + r.status));
+        err.status = r.status;
+        throw err;
+      }
+      return data;
+    });
+  });
+}
+
+function getFile(path) {
+  return gh('/repos/' + REPO + '/contents/' + path).then(function (f) {
+    return { sha: f.sha, text: b64Decode(f.content) };
+  });
+}
+function putFile(path, text, message) {
+  return getFile(path).then(function (cur) {
+    return gh('/repos/' + REPO + '/contents/' + path, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: message, content: b64Encode(text), sha: cur.sha })
+    });
+  }).catch(function (e) {
+    if (e.status === 404) {
+      return gh('/repos/' + REPO + '/contents/' + path, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: message, content: b64Encode(text) })
+      });
+    }
+    throw e;
+  });
+}
+function saveJson(path, obj, message) {
+  return putFile(path, JSON.stringify(obj, null, 2) + '\n', message).catch(function (e) {
+    if (e.status === 409 || e.status === 422) {
+      throw new Error('The file changed on GitHub since you loaded it. Please reload this page and try again.');
+    }
+    throw e;
+  });
+}
+</script>
+<script>
+'use strict';
+// ---------- form rendering ----------
+function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
+function escA(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+function escT(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+function renderAll() {
+  var s = content.settings || {};
+  ['name','nameBn','taglineEn','taglineBn','titleEn','titleBn','email','phone','phoneHref','linkedin','linkedinLabel','locationEn','locationBn','photo','cv'].forEach(function (k) {
+    $('set-' + k).value = s[k] || '';
+  });
+  $('hero-introEn').value = (content.hero || {}).introEn || '';
+  $('hero-introBn').value = (content.hero || {}).introBn || '';
+  var ct = content.contact || {};
+  $('ct-headingEn').value = ct.headingEn || ''; $('ct-headingBn').value = ct.headingBn || '';
+  $('ct-textEn').value = ct.textEn || ''; $('ct-textBn').value = ct.textBn || '';
+  var ft = content.footer || {};
+  $('ft-textEn').value = ft.textEn || ''; $('ft-textBn').value = ft.textBn || '';
+  var bl = content.blog || {};
+  $('bl-headingEn').value = bl.headingEn || ''; $('bl-headingBn').value = bl.headingBn || '';
+  $('bl-subEn').value = bl.subEn || ''; $('bl-subBn').value = bl.subBn || '';
+  $('ab-headingEn').value = (content.about || {}).headingEn || '';
+  $('ab-headingBn').value = (content.about || {}).headingBn || '';
+
+  renderStats(); renderParas(); renderFacts(); renderExp(); renderProj(); renderSkills(); renderPosts();
+  updatePhotoPreview();
+}
+
+function renderStats() {
+  $('statsList').innerHTML = '';
+  (content.stats || []).forEach(function (st, i) {
+    var d = el('<div class="entry"><div class="row">' +
+      '<div><label>Value</label><input type="text" data-stat="' + i + '" data-f="value" value="' + escA(st.value) + '"></div>' +
+      '<div><label>Suffix</label><input type="text" data-stat="' + i + '" data-f="suffix" value="' + escA(st.suffix || '') + '"></div>' +
+      '<div><label>Decimals</label><input type="text" data-stat="' + i + '" data-f="decimals" value="' + escA(st.decimals || 0) + '"></div></div>' +
+      '<div class="row"><div><label>Label (EN)</label><input type="text" data-stat="' + i + '" data-f="labelEn" value="' + escA(st.labelEn) + '"></div>' +
+      '<div><label>Label (BN)</label><input type="text" data-stat="' + i + '" data-f="labelBn" value="' + escA(st.labelBn) + '"></div></div></div>');
+    $('statsList').appendChild(d);
+  });
+}
+
+function renderParas() {
+  $('aboutParas').innerHTML = '';
+  ((content.about || {}).paragraphs || []).forEach(function (p, i) {
+    var d = el('<div class="entry"><div class="entry-head"><strong>Paragraph ' + (i + 1) + '</strong>' +
+      '<button type="button" class="danger small" data-del-para="' + i + '">Remove</button></div>' +
+      '<label>English</label><textarea data-para="' + i + '" data-f="en">' + escT(p.en) + '</textarea>' +
+      '<label>বাংলা</label><textarea data-para="' + i + '" data-f="bn">' + escT(p.bn) + '</textarea></div>');
+    $('aboutParas').appendChild(d);
+  });
+}
+
+function renderFacts() {
+  $('aboutFacts').innerHTML = '';
+  ((content.about || {}).facts || []).forEach(function (f, i) {
+    var d = el('<div class="entry"><div class="entry-head"><strong>Fact ' + (i + 1) + '</strong>' +
+      '<button type="button" class="danger small" data-del-fact="' + i + '">Remove</button></div>' +
+      '<div class="row"><div><label>Label (EN)</label><input type="text" data-fact="' + i + '" data-f="labelEn" value="' + escA(f.labelEn) + '"></div>' +
+      '<div><label>Label (BN)</label><input type="text" data-fact="' + i + '" data-f="labelBn" value="' + escA(f.labelBn) + '"></div></div>' +
+      '<label>Value (EN)</label><textarea data-fact="' + i + '" data-f="valueEn">' + escT(f.valueEn) + '</textarea>' +
+      '<label>Value (BN)</label><textarea data-fact="' + i + '" data-f="valueBn">' + escT(f.valueBn) + '</textarea></div>');
+    $('aboutFacts').appendChild(d);
+  });
+}
+
+function renderExp() {
+  $('expList').innerHTML = '';
+  (content.experience || []).forEach(function (job, i) {
+    var d = el('<div class="entry"><div class="entry-head"><strong>' + escT(job.titleEn || ('Job ' + (i + 1))) + '</strong>' +
+      '<button type="button" class="danger small" data-del-exp="' + i + '">Remove job</button></div>' +
+      '<div class="row"><div><label>Title (EN)</label><input type="text" data-exp="' + i + '" data-f="titleEn" value="' + escA(job.titleEn) + '"></div>' +
+      '<div><label>Title (BN)</label><input type="text" data-exp="' + i + '" data-f="titleBn" value="' + escA(job.titleBn) + '"></div></div>' +
+      '<div class="row"><div><label>Company / period (EN)</label><input type="text" data-exp="' + i + '" data-f="metaEn" value="' + escA(job.metaEn) + '"></div>' +
+      '<div><label>Company / period (BN)</label><input type="text" data-exp="' + i + '" data-f="metaBn" value="' + escA(job.metaBn) + '"></div></div>' +
+      '<label>Bullets (EN) — one per line</label><textarea data-exp="' + i + '" data-f="bulletsEn">' + escT((job.bulletsEn || []).join('\n')) + '</textarea>' +
+      '<label>Bullets (BN) — one per line</label><textarea data-exp="' + i + '" data-f="bulletsBn">' + escT((job.bulletsBn || []).join('\n')) + '</textarea></div>');
+    $('expList').appendChild(d);
+  });
+}
+
+function renderProj() {
+  $('projList').innerHTML = '';
+  (content.projects || []).forEach(function (p, i) {
+    var cats = ['hr', 'content', 'utility'].map(function (c) {
+      return '<option value="' + c + '"' + (p.category === c ? ' selected' : '') + '>' + c + '</option>';
+    }).join('');
+    var d = el('<div class="entry"><div class="entry-head"><strong>' + escT((p.emoji || '') + ' ' + (p.titleEn || ('Project ' + (i + 1)))) + '</strong>' +
+      '<button type="button" class="danger small" data-del-proj="' + i + '">Remove project</button></div>' +
+      '<div class="row"><div><label>Emoji</label><input type="text" data-proj="' + i + '" data-f="emoji" value="' + escA(p.emoji || '') + '"></div>' +
+      '<div><label>Category (filter)</label><select data-proj="' + i + '" data-f="category">' + cats + '</select></div>' +
+      '<div><label>Link (optional)</label><input type="text" data-proj="' + i + '" data-f="link" value="' + escA(p.link || '') + '"></div></div>' +
+      '<div class="row"><div><label>Title (EN)</label><input type="text" data-proj="' + i + '" data-f="titleEn" value="' + escA(p.titleEn) + '"></div>' +
+      '<div><label>Title (BN)</label><input type="text" data-proj="' + i + '" data-f="titleBn" value="' + escA(p.titleBn) + '"></div></div>' +
+      '<label>Description (EN)</label><textarea data-proj="' + i + '" data-f="descEn">' + escT(p.descEn) + '</textarea>' +
+      '<label>Description (BN)</label><textarea data-proj="' + i + '" data-f="descBn">' + escT(p.descBn) + '</textarea>' +
+      '<label>Tags (comma separated)</label><input type="text" data-proj="' + i + '" data-f="tags" value="' + escA((p.tags || []).join(', ')) + '"></div>');
+    $('projList').appendChild(d);
+  });
+}
+
+function renderSkills() {
+  $('skillList').innerHTML = '';
+  (content.skills || []).forEach(function (g, i) {
+    var lines = (g.items || []).map(function (it) { return it.bn && it.bn !== it.en ? it.en + ' | ' + it.bn : it.en; }).join('\n');
+    var d = el('<div class="entry"><div class="entry-head"><strong>' + escT(g.titleEn || ('Group ' + (i + 1))) + '</strong>' +
+      '<button type="button" class="danger small" data-del-skill="' + i + '">Remove group</button></div>' +
+      '<div class="row"><div><label>Group title (EN)</label><input type="text" data-skill="' + i + '" data-f="titleEn" value="' + escA(g.titleEn) + '"></div>' +
+      '<div><label>Group title (BN)</label><input type="text" data-skill="' + i + '" data-f="titleBn" value="' + escA(g.titleBn) + '"></div></div>' +
+      '<label>Skills — one per line, English | বাংলা</label><textarea class="tall" data-skill="' + i + '" data-f="items">' + escT(lines) + '</textarea></div>');
+    $('skillList').appendChild(d);
+  });
+}
+
+// ---------- collecting ----------
+function linesOf(text) { return String(text || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
+
+function collect() {
+  var s = content.settings = content.settings || {};
+  ['name','nameBn','taglineEn','taglineBn','titleEn','titleBn','email','phone','phoneHref','linkedin','linkedinLabel','locationEn','locationBn','photo','cv'].forEach(function (k) {
+    s[k] = $('set-' + k).value.trim();
+  });
+  content.hero = content.hero || {};
+  content.hero.introEn = $('hero-introEn').value.trim();
+  content.hero.introBn = $('hero-introBn').value.trim();
+  content.contact = { headingEn: $('ct-headingEn').value.trim(), headingBn: $('ct-headingBn').value.trim(), textEn: $('ct-textEn').value.trim(), textBn: $('ct-textBn').value.trim() };
+  content.footer = { textEn: $('ft-textEn').value.trim(), textBn: $('ft-textBn').value.trim() };
+  var bl = content.blog = content.blog || {};
+  bl.headingEn = $('bl-headingEn').value.trim(); bl.headingBn = $('bl-headingBn').value.trim();
+  bl.subEn = $('bl-subEn').value.trim(); bl.subBn = $('bl-subBn').value.trim();
+  if (!bl.readMoreEn) { bl.readMoreEn = 'Read more'; bl.readMoreBn = 'আরও পড়ুন'; bl.closeEn = 'Close'; bl.closeBn = 'বন্ধ করুন'; bl.emptyEn = 'No posts yet — check back soon.'; bl.emptyBn = 'এখনো কোনো পোস্ট নেই — শীঘ্রই আবার দেখুন।'; }
+
+  document.querySelectorAll('[data-stat]').forEach(function (inp) {
+    var st = content.stats[+inp.getAttribute('data-stat')];
+    var f = inp.getAttribute('data-f');
+    st[f] = f === 'decimals' ? (parseInt(inp.value, 10) || 0) : inp.value.trim();
+  });
+
+  content.about = content.about || {};
+  content.about.headingEn = $('ab-headingEn').value.trim();
+  content.about.headingBn = $('ab-headingBn').value.trim();
+  document.querySelectorAll('[data-para]').forEach(function (inp) {
+    content.about.paragraphs[+inp.getAttribute('data-para')][inp.getAttribute('data-f')] = inp.value.trim();
+  });
+  document.querySelectorAll('[data-fact]').forEach(function (inp) {
+    content.about.facts[+inp.getAttribute('data-fact')][inp.getAttribute('data-f')] = inp.value;
+  });
+  document.querySelectorAll('[data-exp]').forEach(function (inp) {
+    var job = content.experience[+inp.getAttribute('data-exp')];
+    var f = inp.getAttribute('data-f');
+    job[f] = (f === 'bulletsEn' || f === 'bulletsBn') ? linesOf(inp.value) : inp.value.trim();
+  });
+  document.querySelectorAll('[data-proj]').forEach(function (inp) {
+    var p = content.projects[+inp.getAttribute('data-proj')];
+    var f = inp.getAttribute('data-f');
+    p[f] = f === 'tags' ? inp.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean) : inp.value.trim();
+  });
+  document.querySelectorAll('[data-skill]').forEach(function (inp) {
+    var g = content.skills[+inp.getAttribute('data-skill')];
+    var f = inp.getAttribute('data-f');
+    if (f === 'items') {
+      g.items = linesOf(inp.value).map(function (line) {
+        var parts = line.split('|');
+        var en = parts[0].trim();
+        var bn = parts.length > 1 ? parts.slice(1).join('|').trim() : en;
+        return { en: en, bn: bn };
+      });
+    } else { g[f] = inp.value.trim(); }
+  });
+}
+
+// remove / add buttons (event delegation)
+document.addEventListener('click', function (ev) {
+  var t = ev.target;
+  function idx(attr) { return t.hasAttribute(attr) ? +t.getAttribute(attr) : -1; }
+  if (idx('data-del-para') >= 0) { collectSoft(); content.about.paragraphs.splice(idx('data-del-para'), 1); renderParas(); }
+  else if (idx('data-del-fact') >= 0) { collectSoft(); content.about.facts.splice(idx('data-del-fact'), 1); renderFacts(); }
+  else if (idx('data-del-exp') >= 0) { collectSoft(); content.experience.splice(idx('data-del-exp'), 1); renderExp(); }
+  else if (idx('data-del-proj') >= 0) { collectSoft(); content.projects.splice(idx('data-del-proj'), 1); renderProj(); }
+  else if (idx('data-del-skill') >= 0) { collectSoft(); content.skills.splice(idx('data-del-skill'), 1); renderSkills(); }
+});
+function collectSoft() { try { collect(); } catch (e) {} }
+
+$('addParaBtn').addEventListener('click', function () { collectSoft(); content.about.paragraphs.push({ en: '', bn: '' }); renderParas(); });
+$('addFactBtn').addEventListener('click', function () { collectSoft(); content.about.facts.push({ labelEn: '', labelBn: '', valueEn: '', valueBn: '' }); renderFacts(); });
+$('addExpBtn').addEventListener('click', function () { collectSoft(); content.experience.push({ titleEn: '', titleBn: '', metaEn: '', metaBn: '', bulletsEn: [], bulletsBn: [] }); renderExp(); });
+$('addProjBtn').addEventListener('click', function () { collectSoft(); content.projects.push({ emoji: '', category: 'hr', titleEn: '', titleBn: '', descEn: '', descBn: '', tags: [], link: '' }); renderProj(); });
+$('addSkillBtn').addEventListener('click', function () { collectSoft(); content.skills.push({ titleEn: '', titleBn: '', items: [] }); renderSkills(); });
+
+$('saveContentBtn').addEventListener('click', function () {
+  collect();
+  saveJson(CONTENT_PATH, content, 'Update site content')
+    .then(function () { updatePhotoPreview(); showMsg('Saved — the site updates in about a minute.', true); })
+    .catch(function (e) { showMsg('Save failed: ' + e.message, false); });
+});
+
+// ---------- photo manager ----------
+function updatePhotoPreview() {
+  var p = (content && content.settings && content.settings.photo) || '';
+  $('currentPhoto').src = p;
+  $('currentPhotoPath').textContent = p;
+}
+$('uploadPhotoBtn').addEventListener('click', function () {
+  var file = $('photoFile').files[0];
+  if (!file) { $('uploadStatus').textContent = 'Choose an image first.'; return; }
+  var name = file.name.replace(/[^A-Za-z0-9._-]/g, '-');
+  var path = 'images/uploads/' + name;
+  $('uploadStatus').textContent = 'Uploading…';
+  file.arrayBuffer().then(function (buf) {
+    var b64 = b64EncodeBytes(new Uint8Array(buf));
+    return getFile(path).then(function (cur) { return { sha: cur.sha }; }).catch(function () { return {}; })
+      .then(function (extra) {
+        var body = { message: 'Upload photo ' + name, content: b64 };
+        if (extra.sha) body.sha = extra.sha;
+        return gh('/repos/' + REPO + '/contents/' + path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      });
+  }).then(function () {
+    $('uploadedPath').value = path;
+    $('uploadStatus').textContent = 'Uploaded to ' + path;
+  }).catch(function (e) { $('uploadStatus').textContent = 'Upload failed: ' + e.message; });
+});
+$('copyPathBtn').addEventListener('click', function () {
+  var v = $('uploadedPath').value;
+  if (!v) return;
+  if (navigator.clipboard) navigator.clipboard.writeText(v);
+  $('uploadedPath').select();
+});
+$('setPhotoBtn').addEventListener('click', function () {
+  var p = $('uploadedPath').value.trim();
+  if (!p) { showMsg('Upload a photo first, then set it as the profile photo.', false); return; }
+  collect();
+  content.settings.photo = p;
+  $('set-photo').value = p;
+  saveJson(CONTENT_PATH, content, 'Update profile photo')
+    .then(function () { updatePhotoPreview(); showMsg('Saved — the site updates in about a minute.', true); })
+    .catch(function (e) { showMsg('Save failed: ' + e.message, false); });
+});
+
+// ---------- blog editor ----------
+function renderPosts() {
+  var list = $('postList');
+  list.innerHTML = '';
+  if (!posts.length) { list.innerHTML = '<p class="hint">No posts yet.</p>'; return; }
+  posts.forEach(function (post, i) {
+    var d = el('<div class="post-item"><div><div class="t">' + escT(post.titleEn || post.title || '(untitled)') + '</div>' +
+      '<div class="d">' + escT(post.date || '') + '</div></div>' +
+      '<div><button type="button" class="secondary small" data-edit-post="' + i + '">Edit</button> ' +
+      '<button type="button" class="danger small" data-del-post="' + i + '">Delete</button></div></div>');
+    list.appendChild(d);
+  });
+}
+function clearPostForm() {
+  $('post-index').value = '-1';
+  $('post-titleEn').value = ''; $('post-titleBn').value = '';
+  $('post-date').value = new Date().toISOString().slice(0, 10);
+  $('post-image').value = ''; $('post-body').value = '';
+  $('postFormTitle').textContent = 'Add a new post';
+}
+document.addEventListener('click', function (ev) {
+  var t = ev.target;
+  if (t.hasAttribute('data-edit-post')) {
+    var i = +t.getAttribute('data-edit-post');
+    var p = posts[i];
+    $('post-index').value = i;
+    $('post-titleEn').value = p.titleEn || p.title || '';
+    $('post-titleBn').value = p.titleBn || '';
+    $('post-date').value = p.date || '';
+    $('post-image').value = p.image || '';
+    $('post-body').value = p.body || '';
+    $('postFormTitle').textContent = 'Edit post';
+    window.scrollTo({ top: $('postFormTitle').offsetTop - 80, behavior: 'smooth' });
+  } else if (t.hasAttribute('data-del-post')) {
+    var j = +t.getAttribute('data-del-post');
+    if (confirm('Delete this post from the list? (Still needs Save to take effect.)')) {
+      posts.splice(j, 1); renderPosts(); clearPostForm();
+    }
+  }
+});
+$('clearPostBtn').addEventListener('click', clearPostForm);
+$('addPostBtn').addEventListener('click', function () {
+  var titleEn = $('post-titleEn').value.trim();
+  if (!titleEn) { showMsg('Give the post a title (EN) first.', false); return; }
+  var post = {
+    titleEn: titleEn,
+    titleBn: $('post-titleBn').value.trim(),
+    date: $('post-date').value || new Date().toISOString().slice(0, 10),
+    image: $('post-image').value.trim(),
+    body: $('post-body').value.trim()
+  };
+  var i = +$('post-index').value;
+  if (i >= 0) posts[i] = post; else posts.unshift(post);
+  renderPosts(); clearPostForm();
+  showMsg('Post is in the list — now press "Save blog posts" to publish it.', true);
+});
+$('savePostsBtn').addEventListener('click', function () {
+  saveJson(POSTS_PATH, posts, 'Update blog posts')
+    .then(function () { showMsg('Saved — the site updates in about a minute.', true); })
+    .catch(function (e) { showMsg('Save failed: ' + e.message, false); });
+});
+
+// ---------- connect / disconnect ----------
+function loadAll() {
+  return getFile(CONTENT_PATH).then(function (f) {
+    content = JSON.parse(f.text);
+    return getFile(POSTS_PATH).then(function (pf) { posts = JSON.parse(pf.text); })
+      .catch(function () { posts = []; });
+  }).then(function () {
+    $('tokenCard').classList.add('hidden');
+    $('editor').classList.remove('hidden');
+    $('disconnectBtn').classList.remove('hidden');
+    renderAll();
+    clearPostForm();
+  });
+}
+$('connectBtn').addEventListener('click', function () {
+  var t = $('tokenInput').value.trim();
+  if (!t) { $('tokenStatus').textContent = 'Paste your token first.'; return; }
+  localStorage.setItem(TOKEN_KEY, t);
+  $('tokenStatus').textContent = 'Testing…';
+  gh('/repos/' + REPO).then(function () {
+    $('tokenStatus').textContent = 'Connected.';
+    return loadAll();
+  }).then(function () {
+    showMsg('Connected — content loaded.', true);
+  }).catch(function (e) {
+    $('tokenStatus').textContent = 'Could not connect: ' + e.message;
+  });
+});
+$('disconnectBtn').addEventListener('click', function () {
+  localStorage.removeItem(TOKEN_KEY);
+  location.reload();
+});
+if (token()) {
+  $('tokenStatus').textContent = 'Token found in this browser — testing…';
+  gh('/repos/' + REPO).then(loadAll).catch(function () {
+    $('tokenStatus').textContent = 'Saved token no longer works — paste a fresh one.';
+  });
+}
+</script>
+</body>
+</html>
