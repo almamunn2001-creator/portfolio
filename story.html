@@ -31,6 +31,9 @@
     <link rel="stylesheet" href="style.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .load-error{max-width:820px;margin:24px auto;padding:16px 20px;border:1px solid #e11d48;border-radius:12px;font-family:Poppins,'Hind Siliguri',sans-serif}
+    </style>
 </head>
 
 <body>
@@ -64,288 +67,168 @@
 
 <main id="main">
 
-<article class="post story">
+<div id="loadError"></div>
 
-    <a class="back-link" href="index.html"><span data-lang="en">&larr; Back to home</span><span data-lang="bn">&larr; হোমে ফিরুন</span></a>
-
-    <header class="story-header">
-        <div class="story-hero">
-            <img class="story-photo" src="images/story/me-headshot.jpg" alt="Portrait of Abdullah Al Mamun" width="200" height="200">
-            <div>
-                <span class="post-meta"><span data-lang="en">My Story</span><span data-lang="bn">আমার গল্প</span></span>
-                <h1><span data-lang="en">From the banks of the Dakatia to Dhaka</span><span data-lang="bn">ডাকাতিয়ার তীর থেকে ঢাকা</span></h1>
-                <p class="story-intro" data-lang="en">Where I come from, the family that raised me, and the schools, friends and workplace that shaped who I am.</p>
-                <p class="story-intro" data-lang="bn">আমি কোথা থেকে এসেছি, কোন পরিবারে বড় হয়েছি, আর কোন স্কুল, বন্ধু ও কর্মক্ষেত্র আমাকে আজকের আমি করে তুলেছে।</p>
-            </div>
-        </div>
-
-        <div class="story-facts">
-            <div class="fact">
-                <h4><span data-lang="en">Born</span><span data-lang="bn">জন্ম</span></h4>
-                <p><span data-lang="en">March 2001, Jangalia, Cumilla</span><span data-lang="bn">মার্চ ২০০১, জাঙ্গালিয়া, কুমিল্লা</span></p>
-            </div>
-            <div class="fact">
-                <h4><span data-lang="en">Hometown</span><span data-lang="bn">গ্রামের বাড়ি</span></h4>
-                <p><span data-lang="en">Shahrasti, Chandpur</span><span data-lang="bn">শাহরাস্তি, চাঁদপুর</span></p>
-            </div>
-            <div class="fact">
-                <h4><span data-lang="en">Now</span><span data-lang="bn">বর্তমানে</span></h4>
-                <p><span data-lang="en">Dhaka</span><span data-lang="bn">ঢাকা</span></p>
-            </div>
-        </div>
-    </header>
-
-    <div class="story-toc" role="navigation" aria-label="Chapters">
-        <a href="#early-life"><span data-lang="en">Early life</span><span data-lang="bn">শৈশব</span></a>
-        <a href="#hometown"><span data-lang="en">Hometown</span><span data-lang="bn">গ্রামের বাড়ি</span></a>
-        <a href="#family"><span data-lang="en">Family</span><span data-lang="bn">পরিবার</span></a>
-        <a href="#school"><span data-lang="en">School</span><span data-lang="bn">স্কুল</span></a>
-        <a href="#college"><span data-lang="en">College</span><span data-lang="bn">কলেজ</span></a>
-        <a href="#university"><span data-lang="en">University</span><span data-lang="bn">বিশ্ববিদ্যালয়</span></a>
-        <a href="#mba"><span data-lang="en">MBA</span><span data-lang="bn">এমবিএ</span></a>
-        <a href="#office"><span data-lang="en">Office life</span><span data-lang="bn">অফিস জীবন</span></a>
-    </div>
-
-    <div class="chapters">
-
-        <!-- Photos: put the image in images/story/ and replace a chapter's
-             <figure class="photo-placeholder">...</figure> with
-             <figure><img src="images/story/file.jpg" alt="..."><figcaption>Caption</figcaption></figure>
-             Add more <figure>s to the same .gallery for extra photos. -->
-
-        <div class="chapter" id="early-life">
-            <div class="chapter-marker">🌱</div>
-            <div class="chapter-body">
-                <span class="chapter-when"><span data-lang="en">2001 &nbsp;·&nbsp; Cumilla</span><span data-lang="bn">২০০১ &nbsp;·&nbsp; কুমিল্লা</span></span>
-                <h2><span data-lang="en">Early life</span><span data-lang="bn">শৈশব</span></h2>
-                <p data-lang="en">I was born in March 2001 in Jangalia, Cumilla, the busy part of the city around its central bus terminal. My first years of schooling were in Cumilla too, at Comilla Model School in Sujanagar (Bakshinagar), Chawkbazar, where I learned to read, write and make my first friends.</p>
-                <p data-lang="bn">২০০১ সালের মার্চে কুমিল্লার জাঙ্গালিয়ায় আমার জন্ম, শহরের কেন্দ্রীয় বাস টার্মিনালকে ঘিরে ব্যস্ত একটি এলাকায়। পড়াশোনার প্রথম বছরগুলোও কেটেছে কুমিল্লাতেই, চকবাজারের সুজানগরে (বক্শীনগর) কুমিল্লা মডেল স্কুলে। সেখানেই পড়তে-লিখতে শিখি, পাই জীবনের প্রথম বন্ধুদের।</p>
-                <div class="gallery">
-                    <figure class="portrait">
-                        <a href="images/story/primary-school.jpg" target="_blank" rel="noopener"><img src="images/story/primary-school.jpg" alt="Gate of Comilla Model School, Sujanagar (Bakshinagar), Chawkbazar, Cumilla" width="622" height="668" loading="lazy"></a>
-                        <figcaption><span data-lang="en">My primary school, Comilla Model School (Image: Google Street View)</span><span data-lang="bn">আমার প্রাথমিক বিদ্যালয়, কুমিল্লা মডেল স্কুল (ছবি: Google Street View)</span></figcaption>
-                    </figure>
-                </div>
-            </div>
-        </div>
-
-        <div class="chapter" id="hometown">
-            <div class="chapter-marker">🏞️</div>
-            <div class="chapter-body">
-                <span class="chapter-when"><span data-lang="en">Growing up &nbsp;·&nbsp; Shahrasti, Chandpur</span><span data-lang="bn">বেড়ে ওঠা &nbsp;·&nbsp; শাহরাস্তি, চাঁদপুর</span></span>
-                <h2><span data-lang="en">Hometown by the river</span><span data-lang="bn">নদীর ধারে আমার গ্রাম</span></h2>
-                <p data-lang="en">Home, for me, is Shahrasti in Chandpur district. This is where I grew up, close to the Dakatia, the main river that winds through the upazila. Shahrasti shaped my childhood, and the values I learned there still travel with me in Dhaka.</p>
-                <p data-lang="bn">আমার কাছে বাড়ি মানে চাঁদপুর জেলার শাহরাস্তি। এখানেই আমি বড় হয়েছি, উপজেলার প্রধান নদী ডাকাতিয়ার কাছে। শাহরাস্তি আমার শৈশব গড়ে দিয়েছে, আর সেখানে শেখা মূল্যবোধ আজও ঢাকায় আমার সঙ্গী।</p>
-                <div class="gallery">
-                    <figure class="portrait">
-                        <a href="images/story/hometown-river.jpg" target="_blank" rel="noopener"><img src="images/story/hometown-river.jpg" width="750" height="1000" alt="Brick riverside walkway lined with kash flowers at sunset, beside the Dakatia river" loading="lazy"></a>
-                        <figcaption><span data-lang="en">The riverside I grew up near, along the Dakatia</span><span data-lang="bn">ডাকাতিয়ার পাড়, যার কাছে আমার বেড়ে ওঠা</span></figcaption>
-                    </figure>
-                </div>
-            </div>
-        </div>
-
-        <div class="chapter" id="family">
-            <div class="chapter-marker">🏡</div>
-            <div class="chapter-body">
-                <span class="chapter-when"><span data-lang="en">The people behind me</span><span data-lang="bn">আমার পেছনের মানুষগুলো</span></span>
-                <h2><span data-lang="en">My family</span><span data-lang="bn">আমার পরিবার</span></h2>
-                <p data-lang="en">Everything I have achieved started at home. My family has always put education, faith and hard work first.</p>
-                <p data-lang="bn">আমার সব অর্জনের শুরু ঘর থেকেই। আমার পরিবার সবসময় শিক্ষা, ধর্মবিশ্বাস ও পরিশ্রমকে সবার আগে রেখেছে।</p>
-
-                <!-- Family members with a photo get a .family-feature card (photo inside);
-                     to add a photo for someone else later, move their card up here. -->
-                <div class="family-featured">
-                    <div class="family-feature">
-                        <a class="family-photo" href="images/story/father.jpg" target="_blank" rel="noopener"><img src="images/story/father.jpg" alt="Mowlana Kazi Salimullah" width="420" height="670" loading="lazy"></a>
-                        <div class="family-info">
-                            <span class="family-role"><span data-lang="en">Father</span><span data-lang="bn">বাবা</span></span>
-                            <h3><span data-lang="en">Mowlana Kazi Salimullah</span><span data-lang="bn">মাওলানা কাজী সলিমুল্লাহ</span></h3>
-                            <p data-lang="en">Former Principal of Rachia Madrasa. He now serves as the Nikah Registrar (Kazi) for Chitoshi Paschim Union, Shahrasti, Chandpur.</p>
-                            <p data-lang="bn">রাচিয়া মাদ্রাসার সাবেক অধ্যক্ষ। বর্তমানে তিনি চাঁদপুরের শাহরাস্তি উপজেলার চিতোষী পশ্চিম ইউনিয়নের নিকাহ রেজিস্ট্রার (কাজী) হিসেবে দায়িত্ব পালন করছেন।</p>
-                        </div>
-                    </div>
-                    <div class="family-feature">
-                        <a class="family-photo" href="images/story/with-brother.jpg" target="_blank" rel="noopener"><img src="images/story/with-brother.jpg" alt="Abdullah Al Mamun's younger brother" width="828" height="599" loading="lazy"></a>
-                        <div class="family-info">
-                            <span class="family-role"><span data-lang="en">Brother</span><span data-lang="bn">ভাই</span></span>
-                            <h3><span data-lang="en">My younger brother</span><span data-lang="bn">আমার ছোট ভাই</span></h3>
-                            <p data-lang="en">Studying in the second year of Alim at Darunnajat Siddiquia Kamil Madrasah, Demra, Dhaka.</p>
-                            <p data-lang="bn">ঢাকার ডেমরায় দারুননাজাত সিদ্দীকিয়া কামিল মাদ্রাসায় আলিম দ্বিতীয় বর্ষে পড়ছে।</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="family-grid">
-                    <div class="family-card">
-                        <span class="family-initial" aria-hidden="true"><span data-lang="en">J</span><span data-lang="bn">জা</span></span>
-                        <div>
-                            <span class="family-role"><span data-lang="en">Mother</span><span data-lang="bn">মা</span></span>
-                            <h3><span data-lang="en">Jannatun Naim</span><span data-lang="bn">জান্নাতুন নাঈম</span></h3>
-                            <p data-lang="en">A homemaker and the heart of our family, who has looked after all of us with endless care.</p>
-                            <p data-lang="bn">একজন গৃহিণী এবং আমাদের পরিবারের প্রাণ, যিনি অসীম যত্নে আমাদের সবাইকে আগলে রেখেছেন।</p>
-                        </div>
-                    </div>
-                    <div class="family-card">
-                        <span class="family-initial" aria-hidden="true"><span data-lang="en">A</span><span data-lang="bn">আ</span></span>
-                        <div>
-                            <span class="family-role"><span data-lang="en">Sister</span><span data-lang="bn">বোন</span></span>
-                            <h3><span data-lang="en">Anika Tabassum</span><span data-lang="bn">আনিকা তাবাসসুম</span></h3>
-                            <p data-lang="en">A third-year student in the Department of Zoology at the University of Dhaka.</p>
-                            <p data-lang="bn">ঢাকা বিশ্ববিদ্যালয়ের প্রাণিবিদ্যা বিভাগের তৃতীয় বর্ষের শিক্ষার্থী।</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="chapter" id="school">
-            <div class="chapter-marker">📚</div>
-            <div class="chapter-body">
-                <span class="chapter-when"><span data-lang="en">Class 6 – 10 &nbsp;·&nbsp; Shahrasti</span><span data-lang="bn">ষষ্ঠ – দশম শ্রেণি &nbsp;·&nbsp; শাহরাস্তি</span></span>
-                <h2><span data-lang="en">School days</span><span data-lang="bn">স্কুলজীবন</span></h2>
-                <p data-lang="en">My high school years were spent in Shahrasti. I started Class 6 at Nizmeher Model Pilot High School, spent Classes 7 and 8 at Shahrasti Model School, and then returned to Nizmeher Model Pilot High School for Classes 9 and 10 in the Science group.</p>
-                <p data-lang="bn">মাধ্যমিকের বছরগুলো কেটেছে শাহরাস্তিতে। ষষ্ঠ শ্রেণিতে নিজমেহার মডেল পাইলট উচ্চ বিদ্যালয়ে পড়ি, সপ্তম ও অষ্টম শ্রেণি শাহরাস্তি মডেল স্কুলে, তারপর নবম ও দশম শ্রেণিতে বিজ্ঞান বিভাগে আবার নিজমেহার মডেল পাইলট উচ্চ বিদ্যালয়ে ফিরে আসি।</p>
-                <p data-lang="en">In Class 10 I was the <strong>first boy in my class</strong>, a result I'm still proud of and one that taught me what steady effort can do.</p>
-                <p data-lang="bn">দশম শ্রেণিতে আমি <strong>ক্লাসে প্রথম</strong> হই। এই ফলাফল নিয়ে আজও গর্ব করি, আর এটিই আমাকে শিখিয়েছে নিয়মিত পরিশ্রম কী করতে পারে।</p>
-                <ul class="milestones">
-                    <li><span><span data-lang="en">Class 6</span><span data-lang="bn">ষষ্ঠ শ্রেণি</span></span> <span data-lang="en">Nizmeher Model Pilot High School</span><span data-lang="bn">নিজমেহার মডেল পাইলট উচ্চ বিদ্যালয়</span></li>
-                    <li><span><span data-lang="en">Class 7 – 8</span><span data-lang="bn">সপ্তম – অষ্টম</span></span> <span data-lang="en">Shahrasti Model School</span><span data-lang="bn">শাহরাস্তি মডেল স্কুল</span></li>
-                    <li><span><span data-lang="en">Class 9 – 10</span><span data-lang="bn">নবম – দশম</span></span> <span data-lang="en">Nizmeher Model Pilot High School, Science &nbsp;·&nbsp; First in class</span><span data-lang="bn">নিজমেহার মডেল পাইলট উচ্চ বিদ্যালয়, বিজ্ঞান &nbsp;·&nbsp; ক্লাসে প্রথম</span></li>
-                </ul>
-                <div class="gallery gallery-wide">
-                    <figure class="landscape">
-                        <a href="images/story/school-friends-group.jpg" target="_blank" rel="noopener"><img src="images/story/school-friends-group.jpg" alt="Abdullah Al Mamun with school friends" width="854" height="480" loading="lazy"></a>
-                        <figcaption><span data-lang="en">With my school friends</span><span data-lang="bn">স্কুলের বন্ধুদের সঙ্গে</span></figcaption>
-                    </figure>
-                    <figure class="landscape">
-                        <a href="images/story/school-friends-selfie.jpg" target="_blank" rel="noopener"><img src="images/story/school-friends-selfie.jpg" alt="Selfie with school friends on campus" width="1200" height="900" loading="lazy"></a>
-                        <figcaption><span data-lang="en">A selfie with friends on campus</span><span data-lang="bn">স্কুল প্রাঙ্গণে বন্ধুদের সঙ্গে সেলফি</span></figcaption>
-                    </figure>
-                </div>
-                <div class="gallery">
-                    <figure class="portrait">
-                        <a href="images/story/school-friends-recent.jpg" target="_blank" rel="noopener"><img src="images/story/school-friends-recent.jpg" alt="Abdullah Al Mamun with school friends, years later" width="900" height="1200" loading="lazy"></a>
-                        <figcaption><span data-lang="en">Still friends: with my school friends, years later</span><span data-lang="bn">বন্ধুত্ব আজও অটুট: বছর পেরিয়েও স্কুলের বন্ধুদের সঙ্গে</span></figcaption>
-                    </figure>
-                </div>
-            </div>
-        </div>
-
-        <div class="chapter" id="college">
-            <div class="chapter-marker">🎓</div>
-            <div class="chapter-body">
-                <span class="chapter-when"><span data-lang="en">HSC &nbsp;·&nbsp; Haziganj, Chandpur</span><span data-lang="bn">এইচএসসি &nbsp;·&nbsp; হাজীগঞ্জ, চাঁদপুর</span></span>
-                <h2><span data-lang="en">College life</span><span data-lang="bn">কলেজজীবন</span></h2>
-                <p data-lang="en">For my higher secondary studies I went to Haziganj Model Government College in Chandpur, one of the leading colleges in the area, where I studied in the Science group.</p>
-                <p data-lang="bn">উচ্চ মাধ্যমিকে আমি চাঁদপুরের হাজীগঞ্জ মডেল সরকারি কলেজে বিজ্ঞান বিভাগে পড়েছি, যা এলাকার অন্যতম সেরা কলেজ।</p>
-                <div class="gallery">
-                    <figure class="portrait">
-                        <a href="images/story/college-first-year.jpg" target="_blank" rel="noopener"><img src="images/story/college-first-year.jpg" alt="Abdullah Al Mamun in his first year of HSC" width="900" height="1200" loading="lazy"></a>
-                        <figcaption><span data-lang="en">Me in my first year of HSC (inter first year)</span><span data-lang="bn">ইন্টারমিডিয়েট প্রথম বর্ষে আমি</span></figcaption>
-                    </figure>
-                </div>
-            </div>
-        </div>
-
-        <div class="chapter" id="university">
-            <div class="chapter-marker">🏛️</div>
-            <div class="chapter-body">
-                <span class="chapter-when"><span data-lang="en">BA in English &nbsp;·&nbsp; Dhaka</span><span data-lang="bn">ইংরেজিতে বিএ &nbsp;·&nbsp; ঢাকা</span></span>
-                <h2><span data-lang="en">University life</span><span data-lang="bn">বিশ্ববিদ্যালয়জীবন</span></h2>
-                <p data-lang="en">University brought me to Dhaka. I studied English at Dhaka College, one of the oldest educational institutions in the country, founded in 1841 and affiliated with the University of Dhaka.</p>
-                <p data-lang="bn">উচ্চশিক্ষার জন্য ঢাকায় আসি। ঢাকা বিশ্ববিদ্যালয়ের অধিভুক্ত ঢাকা কলেজে ইংরেজি বিভাগে পড়েছি। ১৮৪১ সালে প্রতিষ্ঠিত এই কলেজ দেশের প্রাচীনতম শিক্ষাপ্রতিষ্ঠানগুলোর একটি।</p>
-                <p data-lang="en">Outside the classroom I served as <strong>Treasurer of the Language Club</strong>, my first real taste of managing money, people and events, and an early sign of the operations work I would later love.</p>
-                <p data-lang="bn">ক্লাসের বাইরে আমি <strong>ল্যাঙ্গুয়েজ ক্লাবের কোষাধ্যক্ষ</strong> ছিলাম। অর্থ, মানুষ ও অনুষ্ঠান সামলানোর প্রথম বাস্তব অভিজ্ঞতা এখানেই, আর পরে যে অপারেশনসের কাজ ভালোবেসে ফেলি, তার প্রথম আভাসও।</p>
-                <div class="gallery">
-                    <figure class="landscape">
-                        <a href="images/story/dhaka-college-friends.jpg" target="_blank" rel="noopener"><img src="images/story/dhaka-college-friends.jpg" alt="Abdullah Al Mamun with friends from Dhaka College" width="1200" height="900" loading="lazy"></a>
-                        <figcaption><span data-lang="en">With my friends from Dhaka College</span><span data-lang="bn">ঢাকা কলেজের বন্ধুদের সঙ্গে</span></figcaption>
-                    </figure>
-                </div>
-                <div class="gallery gallery-three">
-                    <figure class="portrait">
-                        <a href="images/story/dhaka-college-english-dept.jpg" target="_blank" rel="noopener"><img src="images/story/dhaka-college-english-dept.jpg" alt="Abdullah Al Mamun outside the Department of English, Dhaka College" width="963" height="1200" loading="lazy"></a>
-                        <figcaption><span data-lang="en">Outside the Department of English</span><span data-lang="bn">ইংরেজি বিভাগের সামনে</span></figcaption>
-                    </figure>
-                    <figure class="portrait">
-                        <a href="images/story/dhaka-college-gate.jpg" target="_blank" rel="noopener"><img src="images/story/dhaka-college-gate.jpg" alt="Abdullah Al Mamun at the Dhaka College gate, lit up for the anniversary" width="900" height="1200" loading="lazy"></a>
-                        <figcaption><span data-lang="en">At the college gate, lit up for its 180th anniversary</span><span data-lang="bn">১৮০তম প্রতিষ্ঠাবার্ষিকীতে আলোকসজ্জিত কলেজ গেটে</span></figcaption>
-                    </figure>
-                    <figure class="portrait">
-                        <a href="images/story/dhaka-college-bus.jpg" target="_blank" rel="noopener"><img src="images/story/dhaka-college-bus.jpg" alt="Abdullah Al Mamun in front of a Dhaka College bus" width="900" height="1200" loading="lazy"></a>
-                        <figcaption><span data-lang="en">With the Dhaka College bus</span><span data-lang="bn">ঢাকা কলেজের বাসের সামনে</span></figcaption>
-                    </figure>
-                </div>
-            </div>
-        </div>
-
-        <div class="chapter" id="mba">
-            <div class="chapter-marker">📖</div>
-            <div class="chapter-body">
-                <span class="chapter-when"><span data-lang="en">MBA in MIS &nbsp;·&nbsp; In progress</span><span data-lang="bn">এমআইএস-এ এমবিএ &nbsp;·&nbsp; চলমান</span></span>
-                <h2><span data-lang="en">Presidency University</span><span data-lang="bn">প্রেসিডেন্সি ইউনিভার্সিটি</span></h2>
-                <p data-lang="en">Learning didn't stop when I started working. I'm now pursuing an MBA in Management Information Systems (MIS) at Presidency University in Dhaka, studying alongside my full-time role at Gcontent.</p>
-                <p data-lang="bn">চাকরি শুরু করার পরও শেখা থামেনি। এখন ঢাকার প্রেসিডেন্সি ইউনিভার্সিটিতে ম্যানেজমেন্ট ইনফরমেশন সিস্টেমসে (MIS) এমবিএ করছি, Gcontent-এ পূর্ণকালীন কাজের পাশাপাশি।</p>
-                <p data-lang="en">The goal is to sharpen my ability to lead digital transformation and technology strategy, connecting the operations and automation work I do every day with the bigger business picture.</p>
-                <p data-lang="bn">লক্ষ্য হলো ডিজিটাল রূপান্তর ও প্রযুক্তি কৌশলে নেতৃত্ব দেওয়ার দক্ষতা বাড়ানো, যাতে প্রতিদিনের অপারেশনস ও অটোমেশনের কাজকে ব্যবসার বড় চিত্রের সঙ্গে যুক্ত করতে পারি।</p>
-                <div class="gallery">
-                    <figure class="photo-placeholder"><span aria-hidden="true">📷</span><figcaption><span data-lang="en">Photo coming soon</span><span data-lang="bn">ছবি শিগগিরই আসছে</span></figcaption></figure>
-                </div>
-            </div>
-        </div>
-
-        <div class="chapter" id="office">
-            <div class="chapter-marker">💼</div>
-            <div class="chapter-body">
-                <span class="chapter-when"><span data-lang="en">Dec 2021 – today &nbsp;·&nbsp; Gcontent, Dhaka</span><span data-lang="bn">ডিসেম্বর ২০২১ – বর্তমান &nbsp;·&nbsp; Gcontent, ঢাকা</span></span>
-                <h2><span data-lang="en">Office life</span><span data-lang="bn">অফিস জীবন</span></h2>
-                <p data-lang="en">Gcontent was my first workplace, and it still is. I joined in December 2021 as a Junior Graphic Designer and have grown with the company ever since, through social media, HR &amp; Admin, and now as Administrative Coordinator.</p>
-                <p data-lang="bn">Gcontent আমার প্রথম কর্মস্থল, এবং এখনো সেখানেই আছি। ২০২১ সালের ডিসেম্বরে জুনিয়র গ্রাফিক ডিজাইনার হিসেবে যোগ দিই। তারপর সোশ্যাল মিডিয়া, এইচআর ও অ্যাডমিন হয়ে এখন অ্যাডমিনিস্ট্রেটিভ কো-অর্ডিনেটর; প্রতিষ্ঠানের সঙ্গে সঙ্গেই আমিও বেড়ে উঠেছি।</p>
-                <p data-lang="en">More than the job titles, it's the people I remember: so many colleagues who became friends, office celebrations, hangouts after work, and plenty of buffets along the way. Great times, and many more memories still being made.</p>
-                <p data-lang="bn">পদবির চেয়েও বেশি মনে থাকে মানুষগুলোকে: কত সহকর্মী বন্ধু হয়ে গেছেন, অফিসের উদযাপন, কাজের পরের আড্ডা, আর অসংখ্য বুফে। দারুণ সময় কেটেছে, আর আরও অনেক স্মৃতি এখনো তৈরি হচ্ছে।</p>
-                <div class="gallery gallery-wide">
-                    <figure class="landscape">
-                        <a href="images/story/colleagues-office.jpg" target="_blank" rel="noopener"><img src="images/story/colleagues-office.jpg" alt="Abdullah Al Mamun with Gcontent colleagues in the office lounge" width="1200" height="900" loading="lazy"></a>
-                        <figcaption><span data-lang="en">With colleagues at the office</span><span data-lang="bn">অফিসে সহকর্মীদের সঙ্গে</span></figcaption>
-                    </figure>
-                    <figure class="landscape">
-                        <a href="images/story/colleagues-event.jpg" target="_blank" rel="noopener"><img src="images/story/colleagues-event.jpg" alt="Abdullah Al Mamun with Gcontent colleagues at an evening event" width="1200" height="1002" loading="lazy"></a>
-                        <figcaption><span data-lang="en">With my Gcontent colleagues</span><span data-lang="bn">Gcontent-এর সহকর্মীদের সঙ্গে</span></figcaption>
-                    </figure>
-                </div>
-                <div class="gallery">
-                    <figure class="portrait">
-                        <a href="images/story/me-rooftop.jpg" target="_blank" rel="noopener"><img src="images/story/me-rooftop.jpg" width="750" height="1000" alt="Abdullah Al Mamun standing on a rooftop terrace" loading="lazy"></a>
-                        <figcaption><span data-lang="en">Rooftop moments</span><span data-lang="bn">ছাদে কিছু মুহূর্ত</span></figcaption>
-                    </figure>
-                    <figure class="portrait">
-                        <a href="images/story/me-rooftop-pool.jpg" target="_blank" rel="noopener"><img src="images/story/me-rooftop-pool.jpg" width="750" height="1000" alt="Abdullah Al Mamun seated by a rooftop pool" loading="lazy"></a>
-                        <figcaption><span data-lang="en">Taking a break</span><span data-lang="bn">একটু বিরতি</span></figcaption>
-                    </figure>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="post-footer">
-        <p data-lang="en">Want to know more about my work? <a href="bio.html">Read my professional bio</a> or <a href="index.html#contact">get in touch</a>.</p>
-        <p data-lang="bn">আমার কাজ সম্পর্কে আরও জানতে চান? <a href="bio.html">আমার পেশাগত পরিচিতি পড়ুন</a> অথবা <a href="index.html#contact">যোগাযোগ করুন</a>।</p>
-        <a class="back-link" href="index.html"><span data-lang="en">&larr; Back to home</span><span data-lang="bn">&larr; হোমে ফিরুন</span></a>
-    </div>
-
-</article>
+<article class="post story" id="storyArticle"></article>
 
 </main>
 
 <footer>
-    <p>&copy; <span id="year"></span> <span data-lang="en">Abdullah Al Mamun. Built with intention, automated where it made sense.</span><span data-lang="bn">আব্দুল্লাহ আল মামুন। যত্ন নিয়ে তৈরি, যেখানে দরকার সেখানে অটোমেটেড।</span></p>
+    <p>&copy; <span id="year"></span> <span id="footerText"></span></p>
 </footer>
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">&uarr;</button>
 
-<script src="script.js"></script>
+<script>
+(function () {
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function pair(en, bn) {
+    return '<span data-lang="en">' + esc(en) + '</span><span data-lang="bn">' + esc(bn == null || bn === '' ? en : bn) + '</span>';
+  }
+  // like pair(), but keeps the original " &nbsp;·&nbsp; " separators used on meta lines
+  function pairSep(en, bn) {
+    function conv(s) { return esc(s).replace(/ · /g, ' &nbsp;·&nbsp; '); }
+    return '<span data-lang="en">' + conv(en) + '</span><span data-lang="bn">' + conv(bn == null || bn === '' ? en : bn) + '</span>';
+  }
+  function paraHtml(p) {
+    if (p.html) return '<p data-lang="en">' + (p.en || '') + '</p><p data-lang="bn">' + (p.bn || '') + '</p>';
+    return '<p data-lang="en">' + esc(p.en) + '</p><p data-lang="bn">' + esc(p.bn) + '</p>';
+  }
+  function photoPath(photos, id) {
+    for (var i = 0; i < (photos || []).length; i++) {
+      if (photos[i].id === id) return photos[i].path || '';
+    }
+    return '';
+  }
+  function figureHtml(fig, photos) {
+    var path = photoPath(photos, fig.photoId);
+    var cap = pair(fig.captionEn, fig.captionBn);
+    if (!path) {
+      return '<figure class="photo-placeholder"><span aria-hidden="true">📷</span><figcaption>' + cap + '</figcaption></figure>';
+    }
+    return '<figure' + (fig.figureClass ? ' class="' + esc(fig.figureClass) + '"' : '') + '>' +
+      '<a href="' + esc(path) + '" target="_blank" rel="noopener"><img src="' + esc(path) + '" alt="' + esc(fig.alt || '') + '"' +
+      (fig.width ? ' width="' + fig.width + '"' : '') + (fig.height ? ' height="' + fig.height + '"' : '') +
+      ' loading="lazy"></a>' +
+      '<figcaption>' + cap + '</figcaption></figure>';
+  }
+  function galleryHtml(g, photos) {
+    return '<div class="' + esc(g['class'] || 'gallery') + '">' +
+      (g.figures || []).map(function (f) { return figureHtml(f, photos); }).join('') + '</div>';
+  }
+
+  function render(c) {
+    var s = c.story || {};
+    var photos = s.photos || [];
+    var chapters = s.chapters || [];
+
+    var toc = chapters.map(function (ch) {
+      return '<a href="#' + esc(ch.id) + '">' + pair(ch.tocEn || ch.headingEn, ch.tocBn || ch.headingBn) + '</a>';
+    }).join('');
+
+    var facts = (s.facts || []).map(function (f) {
+      return '<div class="fact"><h4>' + pair(f.labelEn, f.labelBn) + '</h4><p>' + pair(f.valueEn, f.valueBn) + '</p></div>';
+    }).join('');
+
+    var chaptersHtml = chapters.map(function (ch) {
+      var h = '<div class="chapter" id="' + esc(ch.id) + '">' +
+        '<div class="chapter-marker">' + esc(ch.marker || '') + '</div>' +
+        '<div class="chapter-body">' +
+        '<span class="chapter-when">' + pairSep(ch.whenEn, ch.whenBn) + '</span>' +
+        '<h2>' + pair(ch.headingEn, ch.headingBn) + '</h2>' +
+        (ch.paragraphs || []).map(paraHtml).join('');
+
+      if (ch.milestones && ch.milestones.length) {
+        h += '<ul class="milestones">' + ch.milestones.map(function (m) {
+          return '<li><span>' + pair(m.labelEn, m.labelBn) + '</span> ' + pairSep(m.textEn, m.textBn) + '</li>';
+        }).join('') + '</ul>';
+      }
+
+      if (ch.familyFeatured && ch.familyFeatured.length) {
+        h += '<div class="family-featured">' + ch.familyFeatured.map(function (m) {
+          var path = photoPath(photos, m.photoId);
+          return '<div class="family-feature">' +
+            '<a class="family-photo" href="' + esc(path) + '" target="_blank" rel="noopener"><img src="' + esc(path) + '" alt="' + esc(m.alt || '') + '"' +
+            (m.width ? ' width="' + m.width + '"' : '') + (m.height ? ' height="' + m.height + '"' : '') + ' loading="lazy"></a>' +
+            '<div class="family-info">' +
+            '<span class="family-role">' + pair(m.roleEn, m.roleBn) + '</span>' +
+            '<h3>' + pair(m.nameEn, m.nameBn) + '</h3>' +
+            '<p data-lang="en">' + esc(m.textEn) + '</p><p data-lang="bn">' + esc(m.textBn) + '</p>' +
+            '</div></div>';
+        }).join('') + '</div>';
+      }
+
+      if (ch.familyGrid && ch.familyGrid.length) {
+        h += '<div class="family-grid">' + ch.familyGrid.map(function (m) {
+          return '<div class="family-card">' +
+            '<span class="family-initial" aria-hidden="true">' + pair(m.initialEn, m.initialBn) + '</span>' +
+            '<div>' +
+            '<span class="family-role">' + pair(m.roleEn, m.roleBn) + '</span>' +
+            '<h3>' + pair(m.nameEn, m.nameBn) + '</h3>' +
+            '<p data-lang="en">' + esc(m.textEn) + '</p><p data-lang="bn">' + esc(m.textBn) + '</p>' +
+            '</div></div>';
+        }).join('') + '</div>';
+      }
+
+      h += (ch.galleries || []).map(function (g) { return galleryHtml(g, photos); }).join('');
+      h += '</div></div>';
+      return h;
+    }).join('');
+
+    document.getElementById('storyArticle').innerHTML =
+      '<a class="back-link" href="index.html"><span data-lang="en">&larr; Back to home</span><span data-lang="bn">&larr; হোমে ফিরুন</span></a>' +
+
+      '<header class="story-header">' +
+        '<div class="story-hero">' +
+          '<img class="story-photo" src="' + esc(photoPath(photos, 'hero-headshot')) + '" alt="' + esc(s.heroAlt || '') + '" width="200" height="200">' +
+          '<div>' +
+            '<span class="post-meta">' + pair(s.metaEn || 'My Story', s.metaBn || 'আমার গল্প') + '</span>' +
+            '<h1>' + pair(s.titleEn, s.titleBn) + '</h1>' +
+            '<p class="story-intro" data-lang="en">' + esc(s.introEn) + '</p>' +
+            '<p class="story-intro" data-lang="bn">' + esc(s.introBn) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="story-facts">' + facts + '</div>' +
+      '</header>' +
+
+      '<div class="story-toc" role="navigation" aria-label="Chapters">' + toc + '</div>' +
+
+      '<div class="chapters">' + chaptersHtml + '</div>' +
+
+      '<div class="post-footer">' +
+        '<p data-lang="en">' + (s.footerHtmlEn || '') + '</p>' +
+        '<p data-lang="bn">' + (s.footerHtmlBn || '') + '</p>' +
+        '<a class="back-link" href="index.html"><span data-lang="en">&larr; Back to home</span><span data-lang="bn">&larr; হোমে ফিরুন</span></a>' +
+      '</div>';
+
+    var st = c.settings || {};
+    document.getElementById('footerText').innerHTML = pair((c.footer || {}).textEn || (st.name + '. Built with intention, automated where it made sense.'), (c.footer || {}).textBn);
+  }
+
+  function loadSiteScript() {
+    var sc = document.createElement('script');
+    sc.src = 'script.js';
+    document.body.appendChild(sc);
+  }
+
+  fetch('data/content.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (c) {
+      render(c);
+      loadSiteScript();
+    })
+    .catch(function () {
+      document.getElementById('loadError').innerHTML =
+        '<div class="load-error"><span data-lang="en">Sorry — the page content could not be loaded. Please check your connection and refresh the page.</span>' +
+        '<span data-lang="bn">দুঃখিত — পেজের কনটেন্ট লোড করা যায়নি। সংযোগ দেখে পেজটি আবার লোড করুন।</span></div>';
+      loadSiteScript();
+    });
+})();
+</script>
 
 </body>
 </html>

@@ -158,9 +158,91 @@
       <p><button class="secondary small" id="addSkillBtn" type="button">+ Add skills group</button></p>
     </section>
 
+    <!-- Life story page -->
+    <section class="card">
+      <h2>Life story page (story.html)</h2>
+      <div class="row">
+        <div><label>Page label (EN)</label><input type="text" id="st-metaEn"></div>
+        <div><label>Page label (BN)</label><input type="text" id="st-metaBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Title (EN)</label><input type="text" id="st-titleEn"></div>
+        <div><label>Title (BN)</label><input type="text" id="st-titleBn"></div>
+      </div>
+      <label>Intro (EN)</label><textarea id="st-introEn"></textarea>
+      <label>Intro (BN)</label><textarea id="st-introBn"></textarea>
+      <h3>Header facts (Born / Hometown / Now)</h3>
+      <div id="storyFacts"></div>
+      <h3>Chapters</h3>
+      <div id="storyChapters"></div>
+      <label>Bottom text (EN) — includes links, edit carefully</label><textarea id="st-footerEn"></textarea>
+      <label>Bottom text (BN) — includes links, edit carefully</label><textarea id="st-footerBn"></textarea>
+      <h3>Photos on this page</h3>
+      <p class="hint">For each photo: upload a new image (it goes to <code>images/uploads/</code>) or paste a path, then press <strong>Use this photo here</strong>. Everything takes effect when you press <strong>Save changes</strong> below.</p>
+      <div id="storyPhotos"></div>
+    </section>
+
+    <!-- Bio page -->
+    <section class="card">
+      <h2>Bio page (bio.html)</h2>
+      <div class="row">
+        <div><label>Page label (EN)</label><input type="text" id="bio-metaEn"></div>
+        <div><label>Page label (BN)</label><input type="text" id="bio-metaBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Name (EN)</label><input type="text" id="bio-nameEn"></div>
+        <div><label>Name (BN)</label><input type="text" id="bio-nameBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Role line (EN)</label><input type="text" id="bio-roleEn"></div>
+        <div><label>Role line (BN)</label><input type="text" id="bio-roleBn"></div>
+      </div>
+      <div class="row">
+        <div><label>Location (EN)</label><input type="text" id="bio-locationEn"></div>
+        <div><label>Location (BN)</label><input type="text" id="bio-locationBn"></div>
+      </div>
+      <div class="row">
+        <div><label>"My story" heading (EN)</label><input type="text" id="bio-storyHeadingEn"></div>
+        <div><label>"My story" heading (BN)</label><input type="text" id="bio-storyHeadingBn"></div>
+      </div>
+      <label>Life-story link text (EN)</label><input type="text" id="bio-lifeLinkEn">
+      <label>Life-story link text (BN)</label><input type="text" id="bio-lifeLinkBn">
+      <h3>Story paragraphs</h3>
+      <div id="bioParas"></div>
+      <div class="row">
+        <div><label>Career heading (EN)</label><input type="text" id="bio-careerHeadingEn"></div>
+        <div><label>Career heading (BN)</label><input type="text" id="bio-careerHeadingBn"></div>
+      </div>
+      <h3>Career journey</h3>
+      <div id="bioCareer"></div>
+      <div class="row">
+        <div><label>Education heading (EN)</label><input type="text" id="bio-educationHeadingEn"></div>
+        <div><label>Education heading (BN)</label><input type="text" id="bio-educationHeadingBn"></div>
+      </div>
+      <h3>Education</h3>
+      <div id="bioEdu"></div>
+      <div class="row">
+        <div><label>"What I'm looking for" heading (EN)</label><input type="text" id="bio-lookingHeadingEn"></div>
+        <div><label>"What I'm looking for" heading (BN)</label><input type="text" id="bio-lookingHeadingBn"></div>
+      </div>
+      <label>Looking-for text (EN)</label><textarea id="bio-lookingEn"></textarea>
+      <label>Looking-for text (BN)</label><textarea id="bio-lookingBn"></textarea>
+      <div class="row">
+        <div><label>Ready-to-use bios heading (EN)</label><input type="text" id="bio-readyHeadingEn"></div>
+        <div><label>Ready-to-use bios heading (BN)</label><input type="text" id="bio-readyHeadingBn"></div>
+      </div>
+      <label>Ready-to-use intro (EN)</label><textarea id="bio-readyIntroEn"></textarea>
+      <label>Ready-to-use intro (BN)</label><textarea id="bio-readyIntroBn"></textarea>
+      <h3>Ready-to-use bios (copy-paste cards)</h3>
+      <div id="bioCopy"></div>
+      <h3>Photo on this page</h3>
+      <p class="hint">Upload a new image (it goes to <code>images/uploads/</code>) or paste a path, then press <strong>Use this photo here</strong>. Takes effect when you press <strong>Save changes</strong> below.</p>
+      <div id="bioPhotos"></div>
+    </section>
+
     <section class="card">
       <h2>Save site content</h2>
-      <p class="hint">Saves everything above (settings, stats, about, experience, projects, skills) to <code>data/content.json</code>.</p>
+      <p class="hint">Saves everything above (settings, stats, about, experience, projects, skills, life story page, bio page) to <code>data/content.json</code>.</p>
       <button id="saveContentBtn" type="button">Save changes</button>
     </section>
 
@@ -333,6 +415,8 @@ function renderAll() {
   $('ab-headingBn').value = (content.about || {}).headingBn || '';
 
   renderStats(); renderParas(); renderFacts(); renderExp(); renderProj(); renderSkills(); renderPosts();
+  if (content.story && typeof renderStory === 'function') renderStory();
+  if (content.bio && typeof renderBio === 'function') renderBio();
   updatePhotoPreview();
 }
 
@@ -476,6 +560,8 @@ function collect() {
       });
     } else { g[f] = inp.value.trim(); }
   });
+  if (content.story && typeof collectStory === 'function') collectStory();
+  if (content.bio && typeof collectBio === 'function') collectBio();
 }
 
 // remove / add buttons (event delegation)
@@ -644,6 +730,276 @@ if (token()) {
   gh('/repos/' + REPO).then(loadAll).catch(function () {
     $('tokenStatus').textContent = 'Saved token no longer works — paste a fresh one.';
   });
+}
+</script>
+<script>
+'use strict';
+// ---------- shared photo slots (story & bio pages) ----------
+function uploadImageFile(file) {
+  var name = file.name.replace(/[^A-Za-z0-9._-]/g, '-');
+  var path = 'images/uploads/' + name;
+  return file.arrayBuffer().then(function (buf) {
+    var b64 = b64EncodeBytes(new Uint8Array(buf));
+    return getFile(path).then(function (cur) { return { sha: cur.sha }; }).catch(function () { return {}; })
+      .then(function (extra) {
+        var body = { message: 'Upload photo ' + name, content: b64 };
+        if (extra.sha) body.sha = extra.sha;
+        return gh('/repos/' + REPO + '/contents/' + path, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      });
+  }).then(function () { return path; });
+}
+
+function slotEls(pageKey, idx) {
+  return {
+    path: document.querySelector('[data-photo-path="' + pageKey + '"][data-idx="' + idx + '"]'),
+    file: document.querySelector('[data-photo-file="' + pageKey + '"][data-idx="' + idx + '"]'),
+    img: document.querySelector('[data-photo-img="' + pageKey + '"][data-idx="' + idx + '"]'),
+    status: document.querySelector('[data-photo-status="' + pageKey + '"][data-idx="' + idx + '"]')
+  };
+}
+function slotShowImg(pageKey, idx) {
+  var e = slotEls(pageKey, idx);
+  if (!e.img || !e.path) return;
+  var v = e.path.value.trim();
+  if (v) { e.img.src = v; e.img.style.display = ''; } else { e.img.removeAttribute('src'); e.img.style.display = 'none'; }
+}
+
+function renderPhotoSlots(pageKey, containerId) {
+  var wrap = $(containerId);
+  wrap.innerHTML = '';
+  var page = content[pageKey] || {};
+  (page.photos || []).forEach(function (ph, i) {
+    var d = el('<div class="entry"><div class="entry-head"><strong>' + escT(ph.label || ph.id || ('Photo ' + (i + 1))) + '</strong></div>' +
+      '<img class="photo-preview" data-photo-img="' + pageKey + '" data-idx="' + i + '" alt=""' + (ph.path ? ' src="' + escA(ph.path) + '"' : ' style="display:none"') + '>' +
+      '<label>Photo path</label><input type="text" data-photo-path="' + pageKey + '" data-idx="' + i + '" value="' + escA(ph.path || '') + '">' +
+      '<label>Upload a new photo for this slot</label><input type="file" accept="image/*" data-photo-file="' + pageKey + '" data-idx="' + i + '">' +
+      '<p style="margin-top:10px"><button type="button" class="secondary small" data-photo-upload="' + pageKey + '" data-idx="' + i + '">Upload photo</button> ' +
+      '<button type="button" class="small" data-photo-use="' + pageKey + '" data-idx="' + i + '">Use this photo here</button></p>' +
+      '<p class="hint" data-photo-status="' + pageKey + '" data-idx="' + i + '"></p></div>');
+    wrap.appendChild(d);
+  });
+}
+
+function collectPhotoSlots(pageKey) {
+  var page = content[pageKey];
+  if (!page || !page.photos) return;
+  document.querySelectorAll('[data-photo-path="' + pageKey + '"]').forEach(function (inp) {
+    var ph = page.photos[+inp.getAttribute('data-idx')];
+    if (ph) ph.path = inp.value.trim();
+  });
+}
+
+document.addEventListener('click', function (ev) {
+  var t = ev.target;
+  var pageKey, idx, e;
+  if (t.hasAttribute('data-photo-upload')) {
+    pageKey = t.getAttribute('data-photo-upload'); idx = t.getAttribute('data-idx');
+    e = slotEls(pageKey, idx);
+    if (!e.file || !e.file.files[0]) { if (e.status) e.status.textContent = 'Choose an image first.'; return; }
+    if (e.status) e.status.textContent = 'Uploading…';
+    uploadImageFile(e.file.files[0]).then(function (path) {
+      if (e.path) e.path.value = path;
+      slotShowImg(pageKey, idx);
+      if (e.status) e.status.textContent = 'Uploaded to ' + path + ' and set for this slot — now press "Save changes" below.';
+    }).catch(function (err) { if (e.status) e.status.textContent = 'Upload failed: ' + err.message; });
+  } else if (t.hasAttribute('data-photo-use')) {
+    pageKey = t.getAttribute('data-photo-use'); idx = t.getAttribute('data-idx');
+    e = slotEls(pageKey, idx);
+    slotShowImg(pageKey, idx);
+    if (e.status) e.status.textContent = e.path && e.path.value.trim() ? 'Set for this slot — now press "Save changes" below.' : 'The path is empty — this slot will show the "Photo coming soon" placeholder.';
+  }
+});
+
+// ---------- life story page editor ----------
+function renderStory() {
+  var st = content.story || {};
+  $('st-metaEn').value = st.metaEn || ''; $('st-metaBn').value = st.metaBn || '';
+  $('st-titleEn').value = st.titleEn || ''; $('st-titleBn').value = st.titleBn || '';
+  $('st-introEn').value = st.introEn || ''; $('st-introBn').value = st.introBn || '';
+  $('st-footerEn').value = st.footerHtmlEn || ''; $('st-footerBn').value = st.footerHtmlBn || '';
+
+  var fw = $('storyFacts'); fw.innerHTML = '';
+  (st.facts || []).forEach(function (f, i) {
+    var d = el('<div class="entry"><div class="entry-head"><strong>Fact ' + (i + 1) + '</strong></div>' +
+      '<div class="row"><div><label>Label (EN)</label><input type="text" data-sfact="' + i + '" data-f="labelEn" value="' + escA(f.labelEn) + '"></div>' +
+      '<div><label>Label (BN)</label><input type="text" data-sfact="' + i + '" data-f="labelBn" value="' + escA(f.labelBn) + '"></div></div>' +
+      '<div class="row"><div><label>Value (EN)</label><input type="text" data-sfact="' + i + '" data-f="valueEn" value="' + escA(f.valueEn) + '"></div>' +
+      '<div><label>Value (BN)</label><input type="text" data-sfact="' + i + '" data-f="valueBn" value="' + escA(f.valueBn) + '"></div></div></div>');
+    fw.appendChild(d);
+  });
+
+  var cw = $('storyChapters'); cw.innerHTML = '';
+  (st.chapters || []).forEach(function (ch, ci) {
+    var html = '<div class="entry"><div class="entry-head"><strong>' + escT(ch.headingEn || ch.id || ('Chapter ' + (ci + 1))) + '</strong></div>' +
+      '<div class="row"><div><label>Marker (emoji)</label><input type="text" data-sp="chapter" data-i="' + ci + '" data-f="marker" value="' + escA(ch.marker || '') + '"></div>' +
+      '<div><label>When line (EN)</label><input type="text" data-sp="chapter" data-i="' + ci + '" data-f="whenEn" value="' + escA(ch.whenEn) + '"></div>' +
+      '<div><label>When line (BN)</label><input type="text" data-sp="chapter" data-i="' + ci + '" data-f="whenBn" value="' + escA(ch.whenBn) + '"></div></div>' +
+      '<div class="row"><div><label>Heading (EN)</label><input type="text" data-sp="chapter" data-i="' + ci + '" data-f="headingEn" value="' + escA(ch.headingEn) + '"></div>' +
+      '<div><label>Heading (BN)</label><input type="text" data-sp="chapter" data-i="' + ci + '" data-f="headingBn" value="' + escA(ch.headingBn) + '"></div></div>' +
+      '<div class="row"><div><label>Chapter-list label (EN)</label><input type="text" data-sp="chapter" data-i="' + ci + '" data-f="tocEn" value="' + escA(ch.tocEn || '') + '"></div>' +
+      '<div><label>Chapter-list label (BN)</label><input type="text" data-sp="chapter" data-i="' + ci + '" data-f="tocBn" value="' + escA(ch.tocBn || '') + '"></div></div>';
+
+    (ch.paragraphs || []).forEach(function (p, pi) {
+      html += '<label>Paragraph ' + (pi + 1) + ' (EN)' + (p.html ? ' — may contain &lt;strong&gt; tags, keep them' : '') + '</label><textarea data-sp="para" data-i="' + ci + '" data-j="' + pi + '" data-f="en">' + escT(p.en) + '</textarea>' +
+        '<label>Paragraph ' + (pi + 1) + ' (BN)' + (p.html ? ' — may contain &lt;strong&gt; tags, keep them' : '') + '</label><textarea data-sp="para" data-i="' + ci + '" data-j="' + pi + '" data-f="bn">' + escT(p.bn) + '</textarea>';
+    });
+
+    (ch.milestones || []).forEach(function (m, mi) {
+      html += '<div class="entry"><div class="entry-head"><strong>Milestone ' + (mi + 1) + '</strong></div>' +
+        '<div class="row"><div><label>Label (EN)</label><input type="text" data-sp="mile" data-i="' + ci + '" data-j="' + mi + '" data-f="labelEn" value="' + escA(m.labelEn) + '"></div>' +
+        '<div><label>Label (BN)</label><input type="text" data-sp="mile" data-i="' + ci + '" data-j="' + mi + '" data-f="labelBn" value="' + escA(m.labelBn) + '"></div></div>' +
+        '<div class="row"><div><label>Text (EN)</label><input type="text" data-sp="mile" data-i="' + ci + '" data-j="' + mi + '" data-f="textEn" value="' + escA(m.textEn) + '"></div>' +
+        '<div><label>Text (BN)</label><input type="text" data-sp="mile" data-i="' + ci + '" data-j="' + mi + '" data-f="textBn" value="' + escA(m.textBn) + '"></div></div></div>';
+    });
+
+    (ch.familyFeatured || []).forEach(function (m, fi) {
+      html += '<div class="entry"><div class="entry-head"><strong>Family (featured): ' + escT(m.nameEn || '') + '</strong></div>' +
+        '<p class="hint">Photo for this person: use the slot "' + escT(m.photoId || '') + '" in the Photos list below.</p>' +
+        '<div class="row"><div><label>Role (EN)</label><input type="text" data-sp="famf" data-i="' + ci + '" data-j="' + fi + '" data-f="roleEn" value="' + escA(m.roleEn) + '"></div>' +
+        '<div><label>Role (BN)</label><input type="text" data-sp="famf" data-i="' + ci + '" data-j="' + fi + '" data-f="roleBn" value="' + escA(m.roleBn) + '"></div></div>' +
+        '<div class="row"><div><label>Name (EN)</label><input type="text" data-sp="famf" data-i="' + ci + '" data-j="' + fi + '" data-f="nameEn" value="' + escA(m.nameEn) + '"></div>' +
+        '<div><label>Name (BN)</label><input type="text" data-sp="famf" data-i="' + ci + '" data-j="' + fi + '" data-f="nameBn" value="' + escA(m.nameBn) + '"></div></div>' +
+        '<label>Text (EN)</label><textarea data-sp="famf" data-i="' + ci + '" data-j="' + fi + '" data-f="textEn">' + escT(m.textEn) + '</textarea>' +
+        '<label>Text (BN)</label><textarea data-sp="famf" data-i="' + ci + '" data-j="' + fi + '" data-f="textBn">' + escT(m.textBn) + '</textarea></div>';
+    });
+
+    (ch.familyGrid || []).forEach(function (m, gi) {
+      html += '<div class="entry"><div class="entry-head"><strong>Family: ' + escT(m.nameEn || '') + '</strong></div>' +
+        '<div class="row"><div><label>Initial (EN)</label><input type="text" data-sp="famg" data-i="' + ci + '" data-j="' + gi + '" data-f="initialEn" value="' + escA(m.initialEn) + '"></div>' +
+        '<div><label>Initial (BN)</label><input type="text" data-sp="famg" data-i="' + ci + '" data-j="' + gi + '" data-f="initialBn" value="' + escA(m.initialBn) + '"></div>' +
+        '<div><label>Role (EN)</label><input type="text" data-sp="famg" data-i="' + ci + '" data-j="' + gi + '" data-f="roleEn" value="' + escA(m.roleEn) + '"></div>' +
+        '<div><label>Role (BN)</label><input type="text" data-sp="famg" data-i="' + ci + '" data-j="' + gi + '" data-f="roleBn" value="' + escA(m.roleBn) + '"></div></div>' +
+        '<div class="row"><div><label>Name (EN)</label><input type="text" data-sp="famg" data-i="' + ci + '" data-j="' + gi + '" data-f="nameEn" value="' + escA(m.nameEn) + '"></div>' +
+        '<div><label>Name (BN)</label><input type="text" data-sp="famg" data-i="' + ci + '" data-j="' + gi + '" data-f="nameBn" value="' + escA(m.nameBn) + '"></div></div>' +
+        '<label>Text (EN)</label><textarea data-sp="famg" data-i="' + ci + '" data-j="' + gi + '" data-f="textEn">' + escT(m.textEn) + '</textarea>' +
+        '<label>Text (BN)</label><textarea data-sp="famg" data-i="' + ci + '" data-j="' + gi + '" data-f="textBn">' + escT(m.textBn) + '</textarea></div>';
+    });
+
+    (ch.galleries || []).forEach(function (g, gi) {
+      (g.figures || []).forEach(function (fig, fi2) {
+        html += '<div class="entry"><div class="entry-head"><strong>Photo caption: ' + escT(fig.photoId || '') + '</strong></div>' +
+          '<label>Image description (alt text)</label><input type="text" data-sp="fig" data-i="' + ci + '" data-j="' + gi + '" data-k="' + fi2 + '" data-f="alt" value="' + escA(fig.alt || '') + '">' +
+          '<div class="row"><div><label>Caption (EN)</label><input type="text" data-sp="fig" data-i="' + ci + '" data-j="' + gi + '" data-k="' + fi2 + '" data-f="captionEn" value="' + escA(fig.captionEn) + '"></div>' +
+          '<div><label>Caption (BN)</label><input type="text" data-sp="fig" data-i="' + ci + '" data-j="' + gi + '" data-k="' + fi2 + '" data-f="captionBn" value="' + escA(fig.captionBn) + '"></div></div></div>';
+      });
+    });
+
+    html += '</div>';
+    cw.appendChild(el(html));
+  });
+
+  renderPhotoSlots('story', 'storyPhotos');
+}
+
+function collectStory() {
+  var st = content.story;
+  if (!st) return;
+  st.metaEn = $('st-metaEn').value.trim(); st.metaBn = $('st-metaBn').value.trim();
+  st.titleEn = $('st-titleEn').value.trim(); st.titleBn = $('st-titleBn').value.trim();
+  st.introEn = $('st-introEn').value.trim(); st.introBn = $('st-introBn').value.trim();
+  st.footerHtmlEn = $('st-footerEn').value.trim(); st.footerHtmlBn = $('st-footerBn').value.trim();
+  document.querySelectorAll('[data-sfact]').forEach(function (inp) {
+    st.facts[+inp.getAttribute('data-sfact')][inp.getAttribute('data-f')] = inp.value.trim();
+  });
+  document.querySelectorAll('#storyChapters [data-sp]').forEach(function (inp) {
+    var part = inp.getAttribute('data-sp');
+    var ch = st.chapters[+inp.getAttribute('data-i')];
+    if (!ch) return;
+    var f = inp.getAttribute('data-f');
+    var j = inp.hasAttribute('data-j') ? +inp.getAttribute('data-j') : -1;
+    if (part === 'chapter') ch[f] = inp.value.trim();
+    else if (part === 'para') ch.paragraphs[j][f] = inp.value.trim();
+    else if (part === 'mile') ch.milestones[j][f] = inp.value.trim();
+    else if (part === 'famf') ch.familyFeatured[j][f] = inp.value.trim();
+    else if (part === 'famg') ch.familyGrid[j][f] = inp.value.trim();
+    else if (part === 'fig') ch.galleries[j].figures[+inp.getAttribute('data-k')][f] = inp.value.trim();
+  });
+  collectPhotoSlots('story');
+}
+
+// ---------- bio page editor ----------
+function renderBio() {
+  var b = content.bio || {};
+  $('bio-metaEn').value = b.metaEn || ''; $('bio-metaBn').value = b.metaBn || '';
+  $('bio-nameEn').value = b.nameEn || ''; $('bio-nameBn').value = b.nameBn || '';
+  $('bio-roleEn').value = b.roleEn || ''; $('bio-roleBn').value = b.roleBn || '';
+  $('bio-locationEn').value = b.locationEn || ''; $('bio-locationBn').value = b.locationBn || '';
+  $('bio-storyHeadingEn').value = b.storyHeadingEn || ''; $('bio-storyHeadingBn').value = b.storyHeadingBn || '';
+  $('bio-lifeLinkEn').value = b.lifeLinkEn || ''; $('bio-lifeLinkBn').value = b.lifeLinkBn || '';
+  $('bio-careerHeadingEn').value = b.careerHeadingEn || ''; $('bio-careerHeadingBn').value = b.careerHeadingBn || '';
+  $('bio-educationHeadingEn').value = b.educationHeadingEn || ''; $('bio-educationHeadingBn').value = b.educationHeadingBn || '';
+  $('bio-lookingHeadingEn').value = b.lookingHeadingEn || ''; $('bio-lookingHeadingBn').value = b.lookingHeadingBn || '';
+  $('bio-lookingEn').value = b.lookingEn || ''; $('bio-lookingBn').value = b.lookingBn || '';
+  $('bio-readyHeadingEn').value = b.readyHeadingEn || ''; $('bio-readyHeadingBn').value = b.readyHeadingBn || '';
+  $('bio-readyIntroEn').value = b.readyIntroEn || ''; $('bio-readyIntroBn').value = b.readyIntroBn || '';
+
+  var pw = $('bioParas'); pw.innerHTML = '';
+  (b.paragraphs || []).forEach(function (p, i) {
+    var d = el('<div class="entry"><div class="entry-head"><strong>Paragraph ' + (i + 1) + '</strong></div>' +
+      '<label>English</label><textarea data-bp="para" data-i="' + i + '" data-f="en">' + escT(p.en) + '</textarea>' +
+      '<label>বাংলা</label><textarea data-bp="para" data-i="' + i + '" data-f="bn">' + escT(p.bn) + '</textarea></div>');
+    pw.appendChild(d);
+  });
+
+  var cw = $('bioCareer'); cw.innerHTML = '';
+  (b.career || []).forEach(function (job, i) {
+    var d = el('<div class="entry"><div class="entry-head"><strong>' + escT(job.titleEn || ('Job ' + (i + 1))) + '</strong></div>' +
+      '<div class="row"><div><label>Title (EN)</label><input type="text" data-bp="career" data-i="' + i + '" data-f="titleEn" value="' + escA(job.titleEn) + '"></div>' +
+      '<div><label>Title (BN)</label><input type="text" data-bp="career" data-i="' + i + '" data-f="titleBn" value="' + escA(job.titleBn) + '"></div></div>' +
+      '<div class="row"><div><label>Organisation</label><input type="text" data-bp="career" data-i="' + i + '" data-f="org" value="' + escA(job.org || '') + '"></div>' +
+      '<div><label>Period (EN)</label><input type="text" data-bp="career" data-i="' + i + '" data-f="periodEn" value="' + escA(job.periodEn) + '"></div>' +
+      '<div><label>Period (BN)</label><input type="text" data-bp="career" data-i="' + i + '" data-f="periodBn" value="' + escA(job.periodBn) + '"></div></div></div>');
+    cw.appendChild(d);
+  });
+
+  var ew = $('bioEdu'); ew.innerHTML = '';
+  (b.education || []).forEach(function (e, i) {
+    var d = el('<div class="entry"><div class="entry-head"><strong>Education ' + (i + 1) + '</strong></div>' +
+      '<div class="row"><div><label>Bold part (EN)</label><input type="text" data-bp="edu" data-i="' + i + '" data-f="leadEn" value="' + escA(e.leadEn) + '"></div>' +
+      '<div><label>Rest (EN)</label><input type="text" data-bp="edu" data-i="' + i + '" data-f="restEn" value="' + escA(e.restEn) + '"></div></div>' +
+      '<div class="row"><div><label>Bold part (BN)</label><input type="text" data-bp="edu" data-i="' + i + '" data-f="leadBn" value="' + escA(e.leadBn) + '"></div>' +
+      '<div><label>Rest (BN)</label><input type="text" data-bp="edu" data-i="' + i + '" data-f="restBn" value="' + escA(e.restBn) + '"></div></div></div>');
+    ew.appendChild(d);
+  });
+
+  var kw = $('bioCopy'); kw.innerHTML = '';
+  (b.copyBios || []).forEach(function (cb, i) {
+    var d = el('<div class="entry"><div class="entry-head"><strong>' + escT(cb.labelEn || ('Bio ' + (i + 1))) + '</strong></div>' +
+      '<div class="row"><div><label>Card title (EN)</label><input type="text" data-bp="copy" data-i="' + i + '" data-f="labelEn" value="' + escA(cb.labelEn) + '"></div>' +
+      '<div><label>Card title (BN)</label><input type="text" data-bp="copy" data-i="' + i + '" data-f="labelBn" value="' + escA(cb.labelBn) + '"></div></div>' +
+      '<label>Bio text (EN)</label><textarea class="tall" data-bp="copy" data-i="' + i + '" data-f="textEn">' + escT(cb.textEn) + '</textarea>' +
+      '<label>Bio text (BN)</label><textarea class="tall" data-bp="copy" data-i="' + i + '" data-f="textBn">' + escT(cb.textBn) + '</textarea></div>');
+    kw.appendChild(d);
+  });
+
+  renderPhotoSlots('bio', 'bioPhotos');
+}
+
+function collectBio() {
+  var b = content.bio;
+  if (!b) return;
+  b.metaEn = $('bio-metaEn').value.trim(); b.metaBn = $('bio-metaBn').value.trim();
+  b.nameEn = $('bio-nameEn').value.trim(); b.nameBn = $('bio-nameBn').value.trim();
+  b.roleEn = $('bio-roleEn').value.trim(); b.roleBn = $('bio-roleBn').value.trim();
+  b.locationEn = $('bio-locationEn').value.trim(); b.locationBn = $('bio-locationBn').value.trim();
+  b.storyHeadingEn = $('bio-storyHeadingEn').value.trim(); b.storyHeadingBn = $('bio-storyHeadingBn').value.trim();
+  b.lifeLinkEn = $('bio-lifeLinkEn').value.trim(); b.lifeLinkBn = $('bio-lifeLinkBn').value.trim();
+  b.careerHeadingEn = $('bio-careerHeadingEn').value.trim(); b.careerHeadingBn = $('bio-careerHeadingBn').value.trim();
+  b.educationHeadingEn = $('bio-educationHeadingEn').value.trim(); b.educationHeadingBn = $('bio-educationHeadingBn').value.trim();
+  b.lookingHeadingEn = $('bio-lookingHeadingEn').value.trim(); b.lookingHeadingBn = $('bio-lookingHeadingBn').value.trim();
+  b.lookingEn = $('bio-lookingEn').value.trim(); b.lookingBn = $('bio-lookingBn').value.trim();
+  b.readyHeadingEn = $('bio-readyHeadingEn').value.trim(); b.readyHeadingBn = $('bio-readyHeadingBn').value.trim();
+  b.readyIntroEn = $('bio-readyIntroEn').value.trim(); b.readyIntroBn = $('bio-readyIntroBn').value.trim();
+  document.querySelectorAll('[data-bp]').forEach(function (inp) {
+    var part = inp.getAttribute('data-bp');
+    var i = +inp.getAttribute('data-i');
+    var f = inp.getAttribute('data-f');
+    if (part === 'para') b.paragraphs[i][f] = inp.value.trim();
+    else if (part === 'career') b.career[i][f] = inp.value.trim();
+    else if (part === 'edu') b.education[i][f] = inp.value.trim();
+    else if (part === 'copy') b.copyBios[i][f] = inp.value.trim();
+  });
+  collectPhotoSlots('bio');
 }
 </script>
 </body>
