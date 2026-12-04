@@ -212,6 +212,11 @@
   function loadSiteScript() {
     var sc = document.createElement('script');
     sc.src = 'script.js';
+    sc.onload = function () {
+      // script.js wires its buttons on DOMContentLoaded, which already fired
+      // before this dynamic load — re-fire it so the toggles get wired.
+      document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
+    };
     document.body.appendChild(sc);
   }
 
